@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8-Strand Mooring Line — Harbourline Ropes</title>
+<meta name="description" content="Harbourline 8-strand mooring line: full technical specification, datasheet download and CAD drawing on request.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="1.8" stroke-linecap="round"><path d="M4 7c4 0 4 5 8 5s4-5 8-5"/><path d="M4 12c4 0 4 5 8 5s4-5 8-5"/><path d="M4 17c4 0 4-5 8-5s4 5 8 5"/></svg>
+      Harbourline
+    </a>
+    <button class="menu-btn" onclick="document.querySelector('nav.main').classList.toggle('open')">Menu</button>
+    <nav class="main">
+      <a href="index.html#categories">Products</a>
+      <a href="product.html">Specifications</a>
+      <a href="contact.html">Request a quote</a>
+      <a href="admin.html">Admin demo</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="crumbs"><a href="index.html">Home</a> / <a href="index.html#categories">Mooring rope</a> / 8-Strand Mooring Line</div>
+</div>
+
+<main class="wrap pgrid">
+  <div class="pmedia">
+    <svg viewBox="0 0 300 220" aria-label="8-strand mooring line illustration">
+      <g fill="none" stroke="#c2410c" stroke-width="9">
+        <ellipse cx="150" cy="110" rx="110" ry="46"/>
+        <ellipse cx="150" cy="110" rx="82" ry="33"/>
+        <ellipse cx="150" cy="110" rx="54" ry="20"/>
+        <ellipse cx="150" cy="110" rx="26" ry="9"/>
+      </g>
+    </svg>
+  </div>
+
+  <div>
+    <span class="badge">Mooring rope</span>
+    <h1 class="pname">Harbourline 8-Strand Mooring Line</h1>
+    <p style="color:var(--ink-2)">Plaited polypropylene rope for quay lines, berthing and general dock work. Floats, resists abrasion and keeps its strength when wet.</p>
+
+    <h3 style="font-size:15px;margin:26px 0 0">Technical specifications</h3>
+    <table class="spec">
+      <tr><th>Construction</th><td>8-strand plaited</td></tr>
+      <tr><th>Material</th><td>Polypropylene (PP)</td></tr>
+      <tr><th>Diameter range</th><td>24 mm – 64 mm</td></tr>
+      <tr><th>Breaking load (min.)</th><td>11.6 kN – 78.4 kN (ISO 2307)</td></tr>
+      <tr><th>Specific gravity</th><td>0.91 — floats</td></tr>
+      <tr><th>Elongation at break</th><td>18% – 22%</td></tr>
+      <tr><th>Colour</th><td>Orange, white, blue (others on request)</td></tr>
+      <tr><th>Standard</th><td>EN 14116 / ISO 2307 tested</td></tr>
+    </table>
+
+    <div class="dl">
+      <h3>Downloads</h3>
+
+      <div class="dlrow">
+        <div class="ico">PDF</div>
+        <div class="t"><b>Specification.pdf</b><span>Product specification sheet — 2 pages</span></div>
+        <button class="btn btn-ghost" onclick="downloadPublic()">Download</button>
+      </div>
+
+      <div class="dlrow">
+        <div class="ico">DWG</div>
+        <div class="t"><b>CAD-Design.dwg</b><span>Technical drawing — restricted</span></div>
+        <span class="lock" id="cadLock">🔒 Login required</span>
+      </div>
+
+      <div id="gate" style="border-top:1px solid var(--line);padding-top:14px;margin-top:6px">
+        <p class="note" style="margin-top:0">The CAD drawing is only released after you log in and the supplier approves your request.</p>
+        <div class="two" style="margin-top:10px">
+          <div class="field"><label for="gEmail">Email</label><input id="gEmail" type="email" placeholder="you@company.com"></div>
+          <div class="field"><label for="gName">Company</label><input id="gName" placeholder="Company name"></div>
+        </div>
+        <button class="btn btn-primary" id="gateBtn" style="margin-top:12px" onclick="requestAccess()">Login &amp; request access</button>
+        <div class="ok" id="gateMsg"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="block alt">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>Request a quote</h2><p class="sub">Tell us diameter, length and quantity — we reply within 48 hours.</p></div></div>
+    <form class="q" onsubmit="return sendQuote(event)">
+      <div class="two">
+        <div class="field"><label for="qName">Name</label><input id="qName" required></div>
+        <div class="field"><label for="qCompany">Company</label><input id="qCompany" required></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="qEmail">Email</label><input id="qEmail" type="email" required></div>
+        <div class="field"><label for="qPhone">Phone</label><input id="qPhone"></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="qDia">Diameter (mm)</label>
+          <select id="qDia"><option>24</option><option>32</option><option>40</option><option>48</option><option>56</option><option>64</option></select>
+        </div>
+        <div class="field"><label for="qQty">Quantity (m)</label><input id="qQty" type="number" min="1" placeholder="e.g. 200"></div>
+      </div>
+      <div class="field"><label for="qMsg">Message</label><textarea id="qMsg" rows="3"></textarea></div>
+      <button class="btn btn-primary" type="submit">Send quote request</button>
+      <div class="ok" id="quoteMsg">Quote request received. (Demo — nothing was sent.)</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="legal" style="border:0;padding:0;margin:0">
+      <span>© 2026 Harbourline Ropes (demo).</span>
+      <span><a href="index.html" style="display:inline">Home</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function downloadPublic(){
+  var text = "HARBOURLINE 8-STRAND MOORING LINE\nSpecification sheet (demo)\n\nConstruction: 8-strand plaited\nMaterial: Polypropylene\nDiameter: 24-64 mm\nBreaking load: 11.6-78.4 kN (ISO 2307)\nSpecific gravity: 0.91 (floats)\n";
+  var blob = new Blob([text], {type:"application/pdf"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "Specification.pdf";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+}
+
+var accessState = 0; // 0 = not asked, 1 = pending, 2 = approved
+function requestAccess(){
+  var email = (document.getElementById("gEmail").value || "").trim();
+  var name = (document.getElementById("gName").value || "").trim();
+  var msg = document.getElementById("gateMsg");
+  if(!email || email.indexOf("@") < 1){ alert("Please enter a valid email."); return; }
+  if(accessState === 0){
+    accessState = 1;
+    msg.textContent = "Request sent for " + email + " — waiting for the supplier's approval. (Demo: the admin approves it on the Admin demo page.)";
+    msg.classList.add("show");
+    document.getElementById("gateBtn").textContent = "Approved? Click to continue";
+    document.getElementById("cadLock").textContent = "⏳ Pending approval";
+    return;
+  }
+  if(accessState === 1){
+    accessState = 2;
+    msg.textContent = "Approved. Your CAD download is ready.";
+    msg.classList.add("show");
+    document.getElementById("gateBtn").textContent = "Download CAD-Design.dwg";
+    document.getElementById("cadLock").textContent = "✅ Approved";
+    return;
+  }
+  var blob = new Blob(["CAD drawing placeholder (demo file)"], {type:"application/octet-stream"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "CAD-Design.dwg";
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+function sendQuote(e){
+  e.preventDefault();
+  document.getElementById("quoteMsg").classList.add("show");
+  return false;
+}
+</script>
+</body>
+</html>

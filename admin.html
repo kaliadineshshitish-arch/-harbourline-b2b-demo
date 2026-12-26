@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Dashboard — Harbourline Ropes (demo)</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="1.8" stroke-linecap="round"><path d="M4 7c4 0 4 5 8 5s4-5 8-5"/><path d="M4 12c4 0 4 5 8 5s4-5 8-5"/><path d="M4 17c4 0 4-5 8-5s4 5 8 5"/></svg>
+      Harbourline
+    </a>
+    <button class="menu-btn" onclick="document.querySelector('nav.main').classList.toggle('open')">Menu</button>
+    <nav class="main">
+      <a href="index.html#categories">Products</a>
+      <a href="product.html">Specifications</a>
+      <a href="contact.html">Request a quote</a>
+      <a href="admin.html">Admin demo</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap admin">
+  <h2>Admin dashboard <span class="badge">demo</span></h2>
+  <p class="sub">A non-technical team can add products, edit the specification rows and approve download requests from here.</p>
+
+  <h3 style="margin:28px 0 8px;font-size:16px">Products</h3>
+  <div class="toolbar">
+    <input id="pName" placeholder="Product name" style="flex:1;min-width:180px">
+    <input id="pCat" placeholder="Category" style="flex:1;min-width:140px">
+    <button class="btn btn-primary" onclick="addProduct()">Add product</button>
+  </div>
+  <table id="ptable">
+    <thead><tr><th>Product</th><th>Category</th><th>Datasheet</th><th>CAD</th><th></th></tr></thead>
+    <tbody></tbody>
+  </table>
+
+  <h3 style="margin:34px 0 8px;font-size:16px">Download access requests</h3>
+  <table id="rtable">
+    <thead><tr><th>Requester</th><th>File</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      <tr><td>buyer@demo-company.com</td><td>CAD-Design.dwg</td><td id="rstatus">Pending</td><td><button class="btn btn-ghost" onclick="approve()">Approve</button></td></tr>
+    </tbody>
+  </table>
+  <p class="note">Demo only — data is stored in this browser (localStorage) and is not sent anywhere.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="legal" style="border:0;padding:0;margin:0">
+      <span>© 2026 Harbourline Ropes (demo).</span>
+      <span><a href="index.html" style="display:inline">Home</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+var KEY = "hl_products_v1";
+function load(){
+  try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch(e){ return null; }
+}
+function seed(){
+  return [
+    {name:"8-Strand Mooring Line", cat:"Mooring rope", pub:true, cad:true},
+    {name:"Double-Braid Tow Line", cat:"Towing rope", pub:true, cad:true},
+    {name:"UHMWPE Lifting Sling", cat:"Lifting rope", pub:true, cad:true}
+  ];
+}
+var list = load() || seed();
+function render(){
+  var tb = document.querySelector("#ptable tbody");
+  tb.innerHTML = "";
+  list.forEach(function(p, i){
+    var tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + esc(p.name) + "</td><td>" + esc(p.cat) + "</td>" +
+      "<td>" + (p.pub ? "Public" : "—") + "</td><td>" + (p.cad ? "On approval" : "—") + "</td>" +
+      "<td><button class='btn btn-ghost' onclick='del(" + i + ")'>Delete</button></td>";
+    tb.appendChild(tr);
+  });
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+function addProduct(){
+  var n = document.getElementById("pName").value.trim();
+  var c = document.getElementById("pCat").value.trim();
+  if(!n || !c){ alert("Name and category are required."); return; }
+  list.push({name:n, cat:c, pub:true, cad:true});
+  localStorage.setItem(KEY, JSON.stringify(list));
+  document.getElementById("pName").value = "";
+  document.getElementById("pCat").value = "";
+  render();
+}
+function del(i){ list.splice(i,1); localStorage.setItem(KEY, JSON.stringify(list)); render(); }
+function approve(){
+  document.getElementById("rstatus").textContent = "Approved";
+  document.getElementById("rstatus").style.color = "#065f46";
+  document.getElementById("rstatus").style.fontWeight = "700";
+}
+render();
+</script>
+</body>
+</html>
